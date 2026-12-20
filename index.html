@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LEVEL UP">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>LEVEL UP — Build your own legacy</title>
+<style>
+:root{--bg:#09090a;--panel:#141416;--panel2:#1b1b1e;--gold:#d8b66a;--gold2:#f0d99b;--muted:#9a9790;--line:#2c2a25;--white:#f5f2eb;--green:#9dc6a2}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#292216 0%,var(--bg) 42%);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:100px}
+button,input,select{font:inherit}button{cursor:pointer}
+header{padding:calc(18px + env(safe-area-inset-top)) 20px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #25231e;position:sticky;top:0;background:#0b0b0ceF;backdrop-filter:blur(16px);z-index:5}
+.brand{font-size:20px;letter-spacing:4px;font-weight:800}.brand span{color:var(--gold)}.tag{font-size:9px;color:var(--muted);letter-spacing:2px;margin-top:4px}.crown{color:var(--gold);font-size:23px}
+main{max-width:760px;margin:auto;padding:20px 16px}
+.hero{background:linear-gradient(135deg,#211c12,#121212 65%);border:1px solid #5a4928;border-radius:20px;padding:20px;position:relative;overflow:hidden}
+.hero:after{content:"✦";position:absolute;right:17px;top:10px;font-size:72px;color:#d8b66a18}
+.eyebrow{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:700}
+h1{font-size:29px;letter-spacing:1px;margin:9px 0 5px} .sub{color:#c1bdb3;font-size:13px;line-height:1.5;margin:0}
+.levelrow{display:flex;justify-content:space-between;align-items:end;margin-top:22px}.levelname{font-size:19px;color:var(--gold2);font-weight:800;letter-spacing:1.5px}.muted{color:var(--muted);font-size:11px}
+.progress{height:7px;background:#39352c;border-radius:20px;margin-top:9px;overflow:hidden}.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9b7735,var(--gold2));border-radius:20px;transition:width .25s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0 24px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 10px}.stat strong{display:block;font-size:21px;color:var(--gold2)}.stat span{font-size:10px;color:var(--muted);letter-spacing:.5px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 12px}.sectionhead h2{font-size:16px;letter-spacing:1px;margin:0}.sectionhead small{color:var(--gold);font-size:10px;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.category{background:linear-gradient(145deg,#19191b,#101011);border:1px solid var(--line);border-radius:15px;padding:14px;text-align:left;color:var(--white);min-height:112px;transition:.15s}
+.category:active,.routine:active{transform:scale(.985)}.caticon{font-size:22px}.catname{display:block;font-size:13px;font-weight:700;margin:9px 0 3px}.catmeta{font-size:10px;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:10px}
+.routine{width:100%;text-align:left;color:var(--white);background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:9px}
+.rtop{display:flex;align-items:center;justify-content:space-between;gap:8px}.rtitle{font-weight:700;font-size:14px}.pill{font-size:9px;letter-spacing:.8px;color:var(--gold);border:1px solid #66522c;border-radius:20px;padding:5px 8px;white-space:nowrap}.rdesc{font-size:11px;color:var(--muted);line-height:1.45;margin:8px 0}.rfoot{display:flex;justify-content:space-between;font-size:10px;color:#aaa69c}
+.goldbtn{background:linear-gradient(135deg,#e5c77e,#b38a42);color:#17130b;border:0;border-radius:12px;padding:12px 15px;font-weight:800;font-size:12px;letter-spacing:.5px}
+.ghost{background:#1b1b1d;color:var(--gold2);border:1px solid #514329;border-radius:12px;padding:10px 13px;font-size:12px}
+.back{background:none;border:0;color:var(--gold);padding:4px 0 14px;font-size:12px}
+.detailtitle{font-size:23px;margin:4px 0 8px}.detaildesc{color:#c0bcb2;font-size:13px;line-height:1.6}
+.task{display:flex;gap:11px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #2a2926}.task:last-child{border:0}.task input{accent-color:var(--gold);width:19px;height:19px;margin:0;flex-shrink:0}.task label{font-size:13px;line-height:1.4}.task.done label{color:#777;text-decoration:line-through}
+.nav{position:fixed;bottom:0;left:0;right:0;padding:10px 8px calc(10px + env(safe-area-inset-bottom));background:#0d0d0ef2;border-top:1px solid #292720;backdrop-filter:blur(18px);display:flex;justify-content:space-around;z-index:8}
+.nav button{background:none;border:0;color:#8f8b82;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:60px}.nav button b{font-size:18px;font-weight:400}.nav button.active{color:var(--gold2)}
+.hidden{display:none!important}.empty{text-align:center;padding:30px 15px;color:var(--muted);font-size:13px;line-height:1.6}
+input[type=text]{width:100%;background:#0d0d0e;border:1px solid #4a402b;border-radius:10px;color:white;padding:12px;margin:8px 0 12px;outline:none}
+.smallnote{font-size:10px;color:var(--muted);line-height:1.5;margin-top:14px}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#29251b;border:1px solid #786037;color:#f4dfae;padding:10px 16px;border-radius:20px;font-size:12px;z-index:20;opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1}
+@media(min-width:600px){main{padding:28px}.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">LEVEL <span>UP</span></div><div class="tag">BUILD YOUR OWN LEGACY</div></div><div class="crown">♛</div></header>
+<main>
+<section id="home">
+ <div class="hero">
+  <div class="eyebrow">IL TUO PERCORSO INIZIA QUI</div>
+  <h1>Costruisci la tua<br>versione migliore.</h1>
+  <p class="sub">Piccole azioni. Standard più alti. Una vita progettata da te.</p>
+  <div class="levelrow"><div><div class="muted">LIVELLO ATTUALE</div><div class="levelname" id="levelName">STARTER</div></div><div class="muted" id="xpText">0 XP</div></div>
+  <div class="progress"><i id="xpBar"></i></div>
+ </div>
+ <div class="stats">
+  <div class="stat"><strong id="activeCount">0</strong><span>ROUTINE ATTIVE</span></div>
+  <div class="stat"><strong id="doneCount">0</strong><span>COMPLETATE OGGI</span></div>
+  <div class="stat"><strong id="totalCount">0</strong><span>COLLEZIONATE</span></div>
+ </div>
+ <div class="sectionhead"><h2>CATALOGO</h2><small>ESPLORA LE COLLEZIONI</small></div>
+ <div class="grid" id="categoryGrid"></div>
+ <div class="sectionhead"><h2>IL TUO PROGRAMMA</h2><small>OGGI</small></div>
+ <div id="todayList"></div>
+</section>
+<section id="catalog" class="hidden">
+ <button class="back" onclick="showTab('home')">← HOME</button>
+ <div class="eyebrow">LIBRERIA DI ROUTINE</div><h1 style="margin-top:5px">Il catalogo</h1>
+ <p class="sub">Scopri, colleziona e scegli ciò che vuoi portare nella tua vita.</p>
+ <div class="sectionhead"><h2 id="catalogTitle">TUTTE LE COLLEZIONI</h2><small id="catalogCount"></small></div>
+ <div id="catalogList"></div>
+</section>
+<section id="today" class="hidden">
+ <div class="eyebrow">IL TUO PIANO PERSONALE</div><h1 style="margin-top:5px">La mia giornata</h1>
+ <p class="sub">Un programma equilibrato, costruito con le routine che hai scelto.</p>
+ <div class="sectionhead"><h2>CHECKLIST DI OGGI</h2><small id="todayProgress"></small></div>
+ <div id="checklist"></div>
+ <div class="smallnote">I progressi vengono salvati su questo dispositivo. Le attività si azzerano nella checklist al cambio del giorno, mentre la tua collezione resta.</div>
+</section>
+<section id="stats" class="hidden">
+ <div class="eyebrow">IL TUO CAMMINO</div><h1 style="margin-top:5px">Progressi</h1>
+ <p class="sub">La costanza si costruisce un giorno alla volta.</p>
+ <div class="stats">
+  <div class="stat"><strong id="statXP">0</strong><span>XP TOTALI</span></div>
+  <div class="stat"><strong id="statOwned">0</strong><span>ROUTINE</span></div>
+  <div class="stat"><strong id="statDone">0</strong><span>AZIONI OGGI</span></div>
+ </div>
+ <div class="card"><div class="eyebrow">PROSSIMO TRAGUARDO</div><h2 id="nextLevel">BUILDER</h2><p class="sub" id="nextText">Completa le attività per guadagnare XP.</p><div class="progress"><i id="statBar"></i></div></div>
+ <button class="ghost" onclick="resetData()">Azzera i miei dati</button>
+ <p class="smallnote">Attenzione: l'operazione elimina le routine selezionate e i progressi salvati su questo dispositivo.</p>
+</section>
+<section id="detail" class="hidden">
+ <button class="back" onclick="backFromDetail()">← TORNA AL CATALOGO</button>
+ <div class="eyebrow" id="detailCategory"></div><h1 class="detailtitle" id="detailTitle"></h1>
+ <p class="detaildesc" id="detailDesc"></p>
+ <div class="card"><div class="rtop"><strong>IL TUO PERCORSO</strong><span class="pill" id="detailLevel"></span></div><p class="smallnote" id="detailMeta"></p><div id="detailTasks"></div><button class="goldbtn" id="collectBtn" style="width:100%;margin-top:15px" onclick="toggleCollect()">＋ AGGIUNGI ALLA MIA ROUTINE</button></div>
+</section>
+</main>
+<nav class="nav">
+ <button class="active" data-tab="home" onclick="showTab('home')"><b>⌂</b>Home</button>
+ <button data-tab="catalog" onclick="showTab('catalog')"><b>▦</b>Catalogo</button>
+ <button data-tab="today" onclick="showTab('today')"><b>☑</b>Oggi</button>
+ <button data-tab="stats" onclick="showTab('stats')"><b>◈</b>Progressi</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+const categories=[
+ {id:"body",icon:"✦",name:"Corpo e salute",desc:"Fitness, energia, benessere"},
+ {id:"money",icon:"◇",name:"Finanze e carriera",desc:"Budget, risparmio, crescita"},
+ {id:"mind",icon:"⌘",name:"Mente e cultura",desc:"Lettura, studio, lingue"},
+ {id:"style",icon:"♢",name:"Stile personale",desc:"Grooming, guardaroba, cura"},
+ {id:"home",icon:"⌂",name:"Casa e ambiente",desc:"Ordine, comfort, organizzazione"},
+ {id:"social",icon:"♡",name:"Relazioni e social",desc:"Amicizie, famiglia, networking"},
+ {id:"life",icon:"✈",name:"Esperienze e viaggi",desc:"Scoperta, avventura, lusso"},
+ {id:"discipline",icon:"◷",name:"Disciplina",desc:"Abitudini, tempo, produttività"},
+ {id:"wellbeing",icon:"☾",name:"Equilibrio",desc:"Riposo, serenità, recupero"},
+ {id:"business",icon:"♜",name:"Business e leadership",desc:"Progetti, impresa, competenze"}
+];
+const routines=[
+ {id:"walk",cat:"body",name:"Camminata quotidiana",level:"STARTER",time:"20–30 min",cost:"Gratuito",desc:"Aggiungi movimento alla giornata con una camminata sostenibile.",tasks:["Cammina almeno 20 minuti","Scegli un percorso sicuro e piacevole","Registra come ti senti dopo"]},
+ {id:"water",cat:"body",name:"Idratazione consapevole",level:"STARTER",time:"Durante il giorno",cost:"Gratuito",desc:"Crea una routine regolare per bere durante la giornata, adattandola alle tue esigenze.",tasks:["Inizia la giornata con un bicchiere d'acqua","Tieni una borraccia a portata di mano","Bevi regolarmente senza forzarti"]},
+ {id:"mobility",cat:"body",name:"Mobilità e postura",level:"BUILDER",time:"10–15 min",cost:"Gratuito",desc:"Una breve sequenza di mobilità per interrompere la sedentarietà.",tasks:["Fai qualche minuto di mobilità dolce","Alzati e muoviti durante le pause","Evita movimenti dolorosi o forzati"]},
+ {id:"gym",cat:"body",name:"Allenamento strutturato",level:"ADVANCED",time:"3–4 volte/settimana",cost:"Variabile",desc:"Organizza un programma progressivo e recupero adeguato.",tasks:["Definisci le sessioni della settimana","Prepara abbigliamento e attrezzatura","Segui il programma rispettando il recupero"]},
+ {id:"budget",cat:"money",name:"Controllo delle spese",level:"STARTER",time:"5 min",cost:"Gratuito",desc:"Prendi consapevolezza di dove vanno i tuoi soldi.",tasks:["Annota le spese di oggi","Distingui necessità e desideri","Controlla il totale a fine settimana"]},
+ {id:"saving",cat:"money",name:"Fondo risparmio",level:"BUILDER",time:"Settimanale",cost:"In base alle possibilità",desc:"Definisci un obiettivo realistico e accantona una cifra sostenibile.",tasks:["Stabilisci un obiettivo di risparmio","Scegli una cifra sostenibile","Controlla i progressi ogni settimana"]},
+ {id:"career",cat:"money",name:"Crescita professionale",level:"ADVANCED",time:"2–3 ore/settimana",cost:"Variabile",desc:"Dedica tempo a una competenza che può ampliare le tue opportunità.",tasks:["Scegli una competenza utile","Dedica una sessione di studio","Aggiorna il tuo percorso e i risultati"]},
+ {id:"read",cat:"mind",name:"Lettura quotidiana",level:"STARTER",time:"10–20 min",cost:"Gratuito se hai già un libro",desc:"Nutri la curiosità con poche pagine al giorno.",tasks:["Scegli un libro","Leggi almeno 10 pagine","Salva una frase o un'idea interessante"]},
+ {id:"language",cat:"mind",name:"Studio di una lingua",level:"BUILDER",time:"15–20 min",cost:"Gratuito",desc:"Costruisci continuità con lessico, ascolto e ripasso.",tasks:["Impara 5 parole o espressioni","Ascolta 5 minuti di lingua autentica","Ripassa ciò che hai studiato"]},
+ {id:"deepstudy",cat:"mind",name:"Studio profondo",level:"ADVANCED",time:"45–60 min",cost:"Variabile",desc:"Una sessione senza distrazioni su un argomento scelto.",tasks:["Definisci un obiettivo preciso","Allontana le distrazioni","Scrivi tre cose che hai imparato"]},
+ {id:"groom",cat:"style",name:"Cura personale essenziale",level:"STARTER",time:"10 min",cost:"Variabile",desc:"Una routine semplice e costante di igiene e cura.",tasks:["Completa la tua routine di igiene","Prepara ciò che ti serve per domani","Mantieni ordinati i prodotti"]},
+ {id:"wardrobe",cat:"style",name:"Guardaroba consapevole",level:"BUILDER",time:"Settimanale",cost:"Nessun acquisto richiesto",desc:"Organizza ciò che possiedi e crea abbinamenti versatili.",tasks:["Prepara un outfit in anticipo","Controlla che gli abiti siano in ordine","Annota eventuali necessità reali"]},
+ {id:"room",cat:"home",name:"Reset dell'ambiente",level:"STARTER",time:"10 min",cost:"Gratuito",desc:"Riporta ordine nello spazio in cui vivi.",tasks:["Sistema letto e superfici","Riordina gli oggetti fuori posto","Prepara lo spazio per domani"]},
+ {id:"deepclean",cat:"home",name:"Casa organizzata",level:"BUILDER",time:"30–45 min/settimana",cost:"Variabile",desc:"Crea un piccolo sistema sostenibile per mantenere la casa funzionale.",tasks:["Scegli una zona da sistemare","Pulisci e riordina","Decidi un posto stabile per ogni oggetto"]},
+ {id:"friends",cat:"social",name:"Coltivare i rapporti",level:"STARTER",time:"5–15 min",cost:"Gratuito",desc:"Dedica attenzione autentica alle persone importanti.",tasks:["Scrivi o chiama una persona cara","Ascolta senza fare altro","Proponi un momento da condividere"]},
+ {id:"network",cat:"social",name:"Networking consapevole",level:"ADVANCED",time:"Settimanale",cost:"Variabile",desc:"Costruisci relazioni professionali genuine e reciproche.",tasks:["Individua un evento o una community pertinente","Contatta una persona con un messaggio autentico","Offri un contributo utile"]},
+ {id:"explore",cat:"life",name:"Esplora il territorio",level:"STARTER",time:"Settimanale",cost:"Gratuito o contenuto",desc:"Scopri un luogo vicino che non conosci ancora.",tasks:["Scegli una destinazione nuova","Organizza come raggiungerla","Scatta una foto o annota un ricordo"]},
+ {id:"travel",cat:"life",name:"Viaggio pianificato",level:"ADVANCED",time:"Mensile/trimestrale",cost:"Da pianificare",desc:"Trasforma una meta in un progetto concreto, con budget e tempi realistici.",tasks:["Scegli una meta e un periodo","Definisci un budget sostenibile","Crea una lista di esperienze"]},
+ {id:"morning",cat:"discipline",name:"Partenza intenzionale",level:"STARTER",time:"5–10 min",cost:"Gratuito",desc:"Inizia la giornata sapendo quali sono le priorità.",tasks:["Alzati all'orario che hai scelto","Individua le tre priorità di oggi","Evita di iniziare subito dai social"]},
+ {id:"weeklyplan",cat:"discipline",name:"Pianificazione settimanale",level:"BUILDER",time:"20 min/settimana",cost:"Gratuito",desc:"Organizza impegni, obiettivi e spazi di recupero.",tasks:["Rivedi gli impegni della settimana","Scegli tre obiettivi realistici","Lascia spazio agli imprevisti"]},
+ {id:"sleep",cat:"wellbeing",name:"Rituale serale",level:"STARTER",time:"20 min",cost:"Gratuito",desc:"Accompagna il corpo verso il riposo con abitudini rilassanti.",tasks:["Riduci gli schermi prima di dormire","Prepara l'ambiente per il riposo","Mantieni un orario regolare quando possibile"]},
+ {id:"offline",cat:"wellbeing",name:"Pausa digitale",level:"BUILDER",time:"30 min",cost:"Gratuito",desc:"Ritaglia uno spazio senza notifiche e stimoli digitali.",tasks:["Metti il telefono in modalità silenziosa","Scegli un'attività offline","Nota come cambia la tua attenzione"]},
+ {id:"project",cat:"business",name:"Progetto personale",level:"BUILDER",time:"2 sessioni/settimana",cost:"Variabile",desc:"Fai avanzare un progetto personale con piccoli passi misurabili.",tasks:["Definisci il prossimo passo concreto","Dedica 30 minuti al progetto","Annota il risultato e il passo successivo"]},
+ {id:"leadership",cat:"business",name:"Leadership e strategia",level:"ELITE",time:"Settimanale",cost:"Variabile",desc:"Allena capacità di decisione, responsabilità e visione a lungo termine.",tasks:["Rivedi una decisione importante","Chiedi un feedback concreto","Definisci una priorità strategica"]}
+];
+const levels=[{name:"STARTER",xp:0},{name:"BUILDER",xp:100},{name:"ADVANCED",xp:300},{name:"ELITE",xp:650},{name:"ICON",xp:1200}];
+const todayKey=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+let data=loadData(),currentRoutine=null,currentCategory=null,returnTab="catalog"; if(!data.earned)data.earned={};
+function loadData(){try{return JSON.parse(localStorage.getItem("levelup-v1"))||{owned:[],xp:0,checks:{},lastDay:todayKey()}}catch(e){return {owned:[],xp:0,checks:{},lastDay:todayKey()}}}
+function save(){localStorage.setItem("levelup-v1",JSON.stringify(data))}
+function checkDay(){if(data.lastDay!==todayKey()){data.checks={};data.lastDay=todayKey();save()}}
+function catName(id){return categories.find(c=>c.id===id)?.name||""}
+function levelFor(xp){return [...levels].reverse().find(l=>xp>=l.xp).name}
+function showTab(tab){document.querySelectorAll("main>section").forEach(s=>s.classList.add("hidden"));document.getElementById(tab).classList.remove("hidden");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));renderAll();window.scrollTo(0,0)}
+function renderHome(){
+ document.getElementById("levelName").textContent=levelFor(data.xp);document.getElementById("xpText").textContent=data.xp+" XP";
+ let next=levels.find(l=>l.xp>data.xp),prev=[...levels].reverse().find(l=>l.xp<=data.xp),pct=next?Math.min(100,Math.round((data.xp-prev.xp)/(next.xp-prev.xp)*100)):100;
+ document.getElementById("xpBar").style.width=pct+"%";
+ let done=Object.values(data.checks).filter(Boolean).length;
+ document.getElementById("activeCount").textContent=data.owned.length;document.getElementById("doneCount").textContent=done;document.getElementById("totalCount").textContent=data.owned.length;
+ document.getElementById("categoryGrid").innerHTML=categories.map(c=>`<button class="category" onclick="openCategory('${c.id}')"><span class="caticon">${c.icon}</span><span class="catname">${c.name}</span><span class="catmeta">${routines.filter(r=>r.cat===c.id).length} routine · ${c.desc}</span></button>`).join("");
+ let selected=routines.filter(r=>data.owned.includes(r.id));
+ document.getElementById("todayList").innerHTML=selected.length?selected.slice(0,4).map(r=>`<button class="routine" onclick="openDetail('${r.id}','home')"><div class="rtop"><span class="rtitle">${r.name}</span><span class="pill">${r.level}</span></div><div class="rdesc">${r.desc}</div></button>`).join(""):`<div class="empty">La tua collezione è ancora vuota.<br>Esplora il catalogo e scegli la prima routine da aggiungere.</div>`;
+}
+function openCategory(id){currentCategory=id;showTab("catalog");document.getElementById("catalogTitle").textContent=catName(id).toUpperCase();renderCatalog()}
+function renderCatalog(){let arr=routines.filter(r=>!currentCategory||r.cat===currentCategory);document.getElementById("catalogCount").textContent=arr.length+" SCHEDE";document.getElementById("catalogList").innerHTML=arr.map(r=>`<button class="routine" onclick="openDetail('${r.id}','catalog')"><div class="rtop"><span class="rtitle">${r.name}</span><span class="pill">${r.level}</span></div><div class="rdesc">${r.desc}</div><div class="rfoot"><span>${catName(r.cat)}</span><span>${data.owned.includes(r.id)?"✓ COLLEZIONATA":"＋ SCOPRI"}</span></div></button>`).join("")}
+function openDetail(id,from){currentRoutine=routines.find(r=>r.id===id);returnTab=from;document.querySelectorAll("main>section").forEach(s=>s.classList.add("hidden"));document.getElementById("detail").classList.remove("hidden");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===from));document.getElementById("detailCategory").textContent=catName(currentRoutine.cat);document.getElementById("detailTitle").textContent=currentRoutine.name;document.getElementById("detailDesc").textContent=currentRoutine.desc;document.getElementById("detailLevel").textContent=currentRoutine.level;document.getElementById("detailMeta").textContent="Impegno: "+currentRoutine.time+" · Costo: "+currentRoutine.cost;document.getElementById("detailTasks").innerHTML=currentRoutine.tasks.map((t,i)=>`<div class="task"><span style="color:var(--gold)">✦</span><label>${t}</label></div>`).join("");updateCollectButton();window.scrollTo(0,0)}
+function updateCollectButton(){let b=document.getElementById("collectBtn"),owned=data.owned.includes(currentRoutine.id);b.textContent=owned?"✓ NELLA TUA COLLEZIONE — RIMUOVI":"＋ AGGIUNGI ALLA MIA ROUTINE";b.className=owned?"ghost":"goldbtn"}
+function toggleCollect(){let i=data.owned.indexOf(currentRoutine.id);if(i>=0){data.owned.splice(i,1);toast("Routine rimossa dalla collezione")}else{data.owned.push(currentRoutine.id);toast("Routine aggiunta alla collezione")}save();updateCollectButton();renderAll()}
+function backFromDetail(){if(returnTab==="home")showTab("home");else showTab("catalog")}
+function renderToday(){let arr=routines.filter(r=>data.owned.includes(r.id));let total=arr.reduce((n,r)=>n+r.tasks.length,0),done=arr.reduce((n,r)=>n+r.tasks.filter((_,i)=>data.checks[r.id+"_"+i]).length,0);document.getElementById("todayProgress").textContent=done+"/"+total+" COMPLETATE";document.getElementById("checklist").innerHTML=arr.length?arr.map(r=>`<div class="card"><div class="rtop"><strong>${r.name}</strong><span class="pill">${r.level}</span></div>${r.tasks.map((t,i)=>{let key=r.id+"_"+i,checked=!!data.checks[key];return `<div class="task ${checked?"done":""}"><input type="checkbox" ${checked?"checked":""} onchange="toggleTask('${r.id}',${i},this.checked)"><label>${t}</label></div>`}).join("")}</div>`).join(""):`<div class="empty">Non hai ancora scelto routine.<br>Vai nel Catalogo per iniziare a costruire la tua giornata.</div>`}
+function toggleTask(id,i,checked){let key=id+"_"+i,earnedKey=todayKey()+"_"+key;if(checked&&!data.earned[earnedKey]){data.xp+=10;data.earned[earnedKey]=true}data.checks[key]=checked;save();renderAll()}
+function renderStats(){let done=Object.values(data.checks).filter(Boolean).length;document.getElementById("statXP").textContent=data.xp;document.getElementById("statOwned").textContent=data.owned.length;document.getElementById("statDone").textContent=done;let next=levels.find(l=>l.xp>data.xp);document.getElementById("nextLevel").textContent=next?next.name:"LIVELLO MASSIMO";document.getElementById("nextText").textContent=next?(next.xp-data.xp)+" XP per raggiungere il prossimo livello.":"Hai raggiunto il livello ICON.";let prev=[...levels].reverse().find(l=>l.xp<=data.xp);document.getElementById("statBar").style.width=(next?Math.min(100,(data.xp-prev.xp)/(next.xp-prev.xp)*100):100)+"%"}
+function renderAll(){checkDay();renderHome();renderCatalog();renderToday();renderStats()}
+function resetData(){if(confirm("Vuoi davvero eliminare tutti i progressi e le routine collezionate?")){data={owned:[],xp:0,checks:{},lastDay:todayKey()};save();renderAll();toast("Dati azzerati")}}
+function toast(msg){let t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800)}
+renderAll();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+</script>
+</body></html>

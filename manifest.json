@@ -1,0 +1,22 @@
+{
+  "name": "LEVEL UP — Build your own legacy",
+  "short_name": "LEVEL UP",
+  "description": "Il tuo catalogo personale di routine, obiettivi e crescita.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#09090a",
+  "theme_color": "#0b0b0c",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
